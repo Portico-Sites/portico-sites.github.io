@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pórtico: sites e sistemas</title>
+  <meta name="description" content="A Pórtico desenha, escreve e programa sites, e cuida deles depois que vão ao ar. Também faz sistemas sob medida.">
+  <meta name="theme-color" content="#12393A">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Pórtico: sites e sistemas">
+  <meta property="og:description" content="O site é a entrada do seu negócio. A gente desenha, programa e cuida dela.">
+  <link rel="icon" type="image/svg+xml" href="assets/simbolo-cor.svg">
+  <link rel="apple-touch-icon" href="assets/foto-de-perfil.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..600&family=Instrument+Sans:wght@400..600&display=swap">
+  <link rel="stylesheet" href="estilo.css">
+  <!-- Quem desliga as animações no aparelho vê o site parado. Para ver a prévia assim mesmo: index.html?movimento -->
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches || location.search === "?movimento") document.documentElement.classList.add("anima");</script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <main id="conteudo">
+    <!-- Do lado de fora -->
+    <section class="fora" id="inicio">
+      <header class="topo largura">
+        <a class="topo-logo" href="#inicio"><img src="assets/logo-fundo-escuro.svg" alt="Pórtico, início" width="156" height="31"></a>
+        <button class="menu-botao" type="button" popovertarget="menu">Menu</button>
+        <nav class="menu" id="menu" popover aria-label="Principal">
+          <a href="#sites">Sites</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </header>
+
+      <div class="fachada largura">
+        <div class="fachada-texto">
+          <h1>O site é a entrada do&nbsp;seu&nbsp;negócio</h1>
+          <p>A gente desenha, escreve e programa o seu site, e continua cuidando dele depois que vai ao ar.</p>
+          <a class="botao botao-claro" data-whatsapp href="#contato">Falar no WhatsApp</a>
+        </div>
+
+        <!-- Porta e luz nas proporções do símbolo: 26 x 42, intervalo de 4, luz de 46 x 11.
+             É a única luz ampliada da página, como pede o manual.
+             Na entrada a porta aparece vazia; o exemplo surge nela com a rolagem. -->
+        <div class="porta aberta">
+          <div class="porta-vao" role="group" aria-label="Site de exemplo de uma oficina de bicicletas">
+            <p class="oficina">Oficina de bicicletas</p>
+            <svg class="bicicleta" viewBox="0 0 200 118" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+              <g class="bici">
+                <g class="roda"><circle pathLength="1" cx="42" cy="78" r="36"/><path pathLength="1" stroke-width="2" d="M42 42v72M10.8 60l62.4 36M10.8 96l62.4-36"/></g>
+                <g class="roda"><circle pathLength="1" cx="158" cy="78" r="36"/><path pathLength="1" stroke-width="2" d="M158 42v72M126.8 60l62.4 36M126.8 96l62.4-36"/></g>
+                <path pathLength="1" d="M42 78 72 32h64L92 78H42M92 78 66 18M54 18h24M158 78 132 14h20"/>
+                <circle cx="92" cy="78" r="7" fill="currentColor" stroke="none"/>
+              </g>
+            </svg>
+            <p class="oficina-pergunta" id="pergunta">Que horas você traz a bicicleta?</p>
+            <div class="horarios" role="group" aria-labelledby="pergunta">
+              <button type="button" data-hora="9:00" aria-pressed="false">9:00</button>
+              <button type="button" data-hora="10:30" aria-pressed="true">10:30</button>
+              <button type="button" data-hora="14:00" aria-pressed="false">14:00</button>
+              <button type="button" data-hora="16:00" aria-pressed="false">16:00</button>
+            </div>
+            <p class="oficina-aviso" role="status" id="oficina-aviso">Site de exemplo. Escolhido: 10:30</p>
+          </div>
+          <svg class="porta-luz" viewBox="0 0 46 11" aria-hidden="true" focusable="false"><path fill="#E9A23B" d="M0 0h26l20 11H13z"/></svg>
+        </div>
+
+        <div class="exemplo-texto" id="exemplo">
+          <h2>Um exemplo: o&nbsp;site de&nbsp;uma&nbsp;oficina</h2>
+          <p>O cliente abre a página e já escolhe quando levar a bicicleta. Experimente tocar em um horário.</p>
+          <p>O seu site é desenhado para o que o seu negócio precisa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="telas largura" id="sites">
+      <div class="telas-texto">
+        <h2>Um site que se ajusta a cada tela</h2>
+        <div>
+          <p>Quem abre pelo celular e quem abre pelo computador encontra tudo no lugar.</p>
+          <div class="modos" role="group" aria-label="Tela do exemplo">
+            <button type="button" data-modo="celular" aria-pressed="false">Celular</button>
+            <button type="button" data-modo="computador" aria-pressed="true">Computador</button>
+          </div>
+        </div>
+      </div>
+      <div class="palco">
+        <div class="janela" id="janela" data-tela="computador" role="img" aria-label="O site de exemplo da oficina de bicicletas, desenhado para celular e para computador">
+          <div class="janela-fundo"></div>
+          <p class="j-nome" data-move>Oficina de bicicletas</p>
+          <p class="j-menu"><span>Serviços</span><span>Horários</span><span>Contato</span></p>
+          <p class="j-titulo" data-move>Que horas você traz a bicicleta?</p>
+          <p class="j-horas" data-move><span>9:00</span><span class="escolhida">10:30</span><span>14:00</span><span>16:00</span></p>
+          <svg class="j-bici" data-move viewBox="0 0 200 118" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+              <g class="bici">
+                <g class="roda"><circle pathLength="1" cx="42" cy="78" r="36"/><path pathLength="1" stroke-width="2" d="M42 42v72M10.8 60l62.4 36M10.8 96l62.4-36"/></g>
+                <g class="roda"><circle pathLength="1" cx="158" cy="78" r="36"/><path pathLength="1" stroke-width="2" d="M158 42v72M126.8 60l62.4 36M126.8 96l62.4-36"/></g>
+                <path pathLength="1" d="M42 78 72 32h64L92 78H42M92 78 66 18M54 18h24M158 78 132 14h20"/>
+                <circle cx="92" cy="78" r="7" fill="currentColor" stroke="none"/>
+              </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="servicos largura" aria-label="O que vem no site">
+      <div class="servico" data-entra>
+        <h2>Desenho</h2>
+        <p>Feito para o seu negócio, com a sua marca e as suas fotos, no celular e no computador.</p>
+      </div>
+      <div class="servico" data-entra>
+        <h2>Textos</h2>
+        <p>A gente escreve o que o visitante precisa saber antes de falar com você.</p>
+      </div>
+      <div class="servico" data-entra>
+        <h2>Programação</h2>
+        <p>Páginas rápidas de abrir, com título e descrição prontos para o Google.</p>
+      </div>
+      <div class="sistemas" id="sistemas">
+        <h3>Também fazemos sistemas</h3>
+        <p>Reservas, pedidos, estoque ou um painel de controle. Se o site pedir um sistema por trás, a mesma equipe faz.</p>
+      </div>
+    </section>
+
+    <section class="cuidado">
+      <div class="largura cuidado-grade">
+        <div class="cuidado-texto">
+          <h2>Para mudar o site, mande uma mensagem</h2>
+          <p>Trocar uma foto, um preço ou um texto é com a gente. Hospedagem e domínio também, e o domínio fica no seu nome.</p>
+        </div>
+        <figure class="conversa" data-entra>
+          <ol>
+            <li class="cliente"><span class="so-leitor">Cliente: </span>Oi! Dá para trocar o horário de sábado e pôr uma foto nova da loja?</li>
+            <li class="portico"><img src="assets/foto-de-perfil.svg" alt="Pórtico:" width="40" height="40"><span>Esse pedido soma 2 alterações. Podemos fazer?</span></li>
+            <li class="cliente"><span class="so-leitor">Cliente: </span>Pode, sim</li>
+            <li class="portico"><img src="assets/foto-de-perfil.svg" alt="Pórtico:" width="40" height="40"><span>Pronto, já está no ar.</span></li>
+          </ol>
+          <figcaption>Exemplo de conversa</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="projetos largura" id="projetos">
+      <h2>Projetos</h2>
+      <div id="lista-projetos">
+        <p class="vazio-frase">A Pórtico está começando agora. O seu projeto pode ser o primeiro desta página.</p>
+        <a class="link" data-whatsapp href="#contato">Contar o meu projeto</a>
+      </div>
+    </section>
+
+    <section class="contato" id="contato">
+      <div class="largura">
+        <h2>Vamos abrir essa porta?</h2>
+        <div class="contato-lado">
+          <p>Conte o que o seu negócio faz e o que você precisa. A&nbsp;conversa começa pelo WhatsApp.</p>
+          <div class="contato-acoes" id="contato-acoes">
+            <span>[WhatsApp]</span>
+            <span>[e-mail]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="largura">
+      <img src="assets/logo-fundo-escuro.svg" alt="Pórtico" width="156" height="31">
+      <p>Sites e sistemas</p>
+    </div>
+  </footer>
+
+  <script src="dados.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
