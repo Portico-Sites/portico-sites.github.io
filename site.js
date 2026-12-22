@@ -17,6 +17,12 @@ if (CONTATO.email) {
   acoes.children[1].remove(); // sem e-mail ainda: fica só o WhatsApp
 }
 
+if (numero) {
+  // 5513999998888 aparece como (13) 99999-8888
+  const visivel = numero.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3");
+  acoes.firstElementChild.after(criar("a", { href: `tel:+${numero}`, textContent: visivel }));
+}
+
 // Projetos: a mensagem de lista vazia some quando existe pelo menos um
 if (PROJETOS.length) {
   const lista = criar("ul", { className: "grade-projetos" });
