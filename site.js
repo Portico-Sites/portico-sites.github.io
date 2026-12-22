@@ -53,6 +53,7 @@ function vigiarPorta() {
   vigia.observe(alvo);
 }
 porta.classList.remove("aberta");
+requestAnimationFrame(() => requestAnimationFrame(() => porta.classList.add("pronta")));
 telaLarga.addEventListener("change", vigiarPorta);
 vigiarPorta();
 
@@ -85,47 +86,107 @@ horas.forEach((botao) => {
   });
 });
 
-// Telas: cada parte do site desliza da posição antiga para a nova
+// Telas: cada parte do site desliza da posição em que está para a nova.
+// Se a pessoa clica no meio do caminho, o movimento continua dali.
 const janela = document.getElementById("janela");
 const fundo = janela.querySelector(".janela-fundo");
-const partes = janela.querySelectorAll("[data-move]");
+const menuExemplo = janela.querySelector(".j-menu");
+const horasExemplo = [...janela.querySelectorAll(".j-horas span")];
+const pecas = [fundo, ...janela.querySelectorAll("[data-move]")];
 const modos = document.querySelectorAll("[data-modo]");
-const medir = (el) => ({ caixa: el.getBoundingClientRect(), letra: parseFloat(getComputedStyle(el).fontSize) });
+const IDA_VOLTA = "cubic-bezier(.77, 0, .175, 1)";
+let troca;
 
-function trocarTela(modo, comMovimento) {
-  if (janela.dataset.tela === modo) return;
-  const antes = [fundo, ...partes].map(medir);
-  janela.dataset.tela = modo;
-  modos.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.modo === modo)));
-  if (!comMovimento) return;
+function medir(el) {
+  const estilo = getComputedStyle(el);
+  const escala = new DOMMatrix(estilo.transform).a; // conta também o tamanho no meio do movimento
+  return { caixa: el.getBoundingClientRect(), letra: parseFloat(estilo.fontSize) * escala, opaco: Number(estilo.opacity) };
+}
+const deslocar = (a, d) => `translate(${a.caixa.left - d.caixa.left}px, ${a.caixa.top - d.caixa.top}px)`;
 
+function deslizar(modo) {
+  const antes = pecas.map(medir);
+  const menuAntes = medir(menuExemplo);
+  const horasAntes = horasExemplo.map((h) => Number(getComputedStyle(h).opacity));
+  const emLinha = () => horasExemplo[0].offsetTop === horasExemplo[2].offsetTop;
+  const linhaAntes = emLinha();
   janela.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-  const tempo = { duration: 800, easing: CURVA };
-  [fundo, ...partes].forEach((el, n) => {
-    const a = antes[n];
-    const d = medir(el);
-    const mover = `translate(${a.caixa.left - d.caixa.left}px, ${a.caixa.top - d.caixa.top}px)`;
-    const largura = a.caixa.width / d.caixa.width;
-    const escala = el === fundo ? `scale(${largura}, ${a.caixa.height / d.caixa.height})`
-      : `scale(${el.matches("svg") ? largura : a.letra / d.letra})`;
-    el.animate([{ transform: `${mover} ${escala}` }, { transform: "none" }], tempo);
+  janela.dataset.tela = modo;
+  const depois = pecas.map(medir);
+  const menuDepois = medir(menuExemplo);
+
+  const tempo = { duration: 850, easing: IDA_VOLTA };
+  pecas.forEach((el, n) => {
+    const a = antes[n], d = depois[n];
+    const x = a.caixa.width / d.caixa.width, y = a.caixa.height / d.caixa.height;
+    if (el === fundo || el.matches("i")) {
+      // Caixas esticam; o canto é compensado para não deformar
+      const raio = parseFloat(getComputedStyle(el).borderTopLeftRadius);
+      el.animate([
+        { transform: `${deslocar(a, d)} scale(${x}, ${y})`, borderRadius: `${raio / x}px / ${raio / y}px` },
+        { transform: "none", borderRadius: `${raio}px / ${raio}px` }
+      ], tempo);
+    } else {
+      const escala = el.matches("svg") ? x : a.letra / d.letra;
+      el.animate([{ transform: `${deslocar(a, d)} scale(${escala})` }, { transform: "none" }], tempo);
+    }
   });
-  janela.querySelector(".j-menu").animate([{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1 }], tempo);
+
+  // Os dois últimos horários mudam de linha: somem de leve no trajeto para não passar por cima dos outros
+  if (emLinha() !== linhaAntes) {
+    [2, 3].forEach((n) => horasExemplo[n].animate([
+      { opacity: horasAntes[n], easing: "ease" }, { opacity: 0, offset: .3 }, { opacity: 0, offset: .62, easing: "ease" }, { opacity: 1 }
+    ], tempo.duration));
+  }
+
+  const volta = modo === "computador" ? 360 : -360;
+  janela.querySelectorAll(".roda").forEach((r) => r.animate([{ transform: "rotate(0)" }, { transform: `rotate(${volta}deg)` }], tempo));
+
+  if (modo === "computador") {
+    menuExemplo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, delay: 500, easing: "ease", fill: "backwards" });
+  } else if (menuAntes.caixa.width) {
+    const lugar = `${deslocar(menuAntes, menuDepois)} scale(${menuAntes.letra / menuDepois.letra})`;
+    menuExemplo.animate([
+      { opacity: menuAntes.opaco, visibility: "visible", transform: lugar },
+      { opacity: 0, visibility: "visible", transform: lugar }
+    ], { duration: 200, easing: "ease" });
+  }
+}
+
+// Para quem pede menos movimento: nada se desloca, uma tela dá lugar à outra
+async function esmaecer(modo) {
+  const minha = troca = {};
+  const saida = janela.animate({ opacity: 0 }, { duration: 180, easing: "ease", fill: "forwards" });
+  await saida.finished.catch(() => {});
+  if (minha !== troca) return;
+  janela.dataset.tela = modo;
+  janela.getAnimations().forEach((a) => a.cancel());
+  janela.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease" });
+}
+
+let telaEscolhida = janela.dataset.tela;
+function trocarTela(modo) {
+  if (telaEscolhida === modo) return;
+  telaEscolhida = modo;
+  modos.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.modo === modo)));
+  if (anima) deslizar(modo);
+  else esmaecer(modo);
 }
 
 let escolheu = false;
 modos.forEach((b) => b.addEventListener("click", () => {
   escolheu = true;
-  trocarTela(b.dataset.modo, anima);
+  trocarTela(b.dataset.modo);
 }));
 
 if (anima) {
   // Começa no celular e abre para o computador quando a pessoa chega
-  trocarTela("celular", false);
+  trocarTela("celular");
+  janela.getAnimations({ subtree: true }).forEach((a) => a.finish());
   new IntersectionObserver(([e], obs) => {
     if (!e.isIntersecting) return;
     obs.disconnect();
-    setTimeout(() => { if (!escolheu) trocarTela("computador", true); }, 600);
+    setTimeout(() => { if (!escolheu) trocarTela("computador"); }, 600);
   }, { threshold: .6 }).observe(janela);
 
   const entradas = new IntersectionObserver((itens) => {
